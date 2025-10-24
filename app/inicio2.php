@@ -1,4 +1,5 @@
 <?php
+include_once "Soporte.php";
 include_once "CintaVideo.php";
 include_once "Dvd.php";
 include_once "Juego.php";
@@ -31,7 +32,7 @@ $cliente1->devolver(2);
 //alquilo otro soporte
 $cliente1->alquilar($soporte4);
 //listo los elementos alquilados
-$cliente1->listaAlquileres();
+$cliente1->listarAlquileres();
 //este cliente no tiene alquileres
 $cliente2->devolver(2);
 ?>
