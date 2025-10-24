@@ -28,7 +28,7 @@ class Juego extends Soporte{
             return "De " . $this->minNumJugadores . " a " . $this->maxNumJugadores . " Jugadores.";
         }else{
             //sino es ninguna de las anteriores mostramos todos los jugadores que puede haber
-            return "Para " . $this->maxNumJugadores ." Jugadores."
+            return "Para " . $this->maxNumJugadores ." Jugadores.";
         }
         
     }
