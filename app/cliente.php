@@ -1,5 +1,6 @@
 <?php
 include_once("Soporte.php");
+
 class Cliente {
 
 //parámetros
@@ -70,17 +71,27 @@ class Cliente {
     }
     //comprobar que el soporte estaba alquilado y actualizar la cantidad de soportes alquilados
     public function devolver(int $numSoporte): bool{
-        
-        if(sel::tieneAlquilado( Soporte $s->getNumero())= false){
-            echo "el soporte no estaba alquilado";
-            return false;
-        }else{
-            echo "El soporte si estaba alquilado";
-            $this->numSoportesAlquilado--;
-            return true;
+        $res=true;
+
+        for($i=0;$i<count($this->soporteAlquilado);$i++){
+           if($this->soporteAlquilado[$i]->getNumero() == $numSoporte){
+            
+            $res= "El soporte está alquilado".true;
+
+            //si el soporte estaba alquilado lo quitamos y actualizamos la cantidad de los alquilados
+            array_splice($soporteAlquilado, $i, 1); //esto elimina el elemento seleccionado (array, posición del elemento, cantidad)
+            $this->numSoportesAlquilados--;
+
+           }else{
+            $res="El soporte no estaba alquilado ". false;
+           }
         }
+        return $res;
         
-        return false;
+    }
+    //informa de cuantos alquileres tiene el cliente y los muestra
+    public function listarAlquileres(): void{
+        var_dump($this->soporteAlquilado);
     }
 
 
