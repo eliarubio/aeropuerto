@@ -39,26 +39,26 @@ class Cliente {
     public function tieneAlquilado(Soporte $s): bool{
         
         for($i=0; $i<count($this->soporteAlquilado); $i++){
-            if($boolean = in_array($i,$this->soporteAlquilado)){
-                $boolean =true;
+            if($alquilado = in_array($i,$this->soporteAlquilado)){
+                $alquilado =true;
             }
         }
-        return $boolean;
+        return $alquilado;
     }
 //comprueba si el soporte está alquilado y si no ha superado el cupo de alquileres
 //al alquilar, incrementará el numSoportesAlquilados y almacena el soporte en el array
     public function alquilar(Soporte $s): bool{
          for($i=0; $i<count($this->soporteAlquilado); $i++){
-            if($boolean = in_array($i,$this->soporteAlquilado)){
-                $boolean =true;
+            if($alquilado = in_array($i,$this->soporteAlquilado)){
+                $alquilado =true;
             }
         }
         
-        if($boolean = false){
+        if($alquilado = true){
             echo "El soporte está ya alquilado";
-            return false;
+            return true;
         }else{
-            if($s < $this->maxAlquilerConcurrente){
+            if( $this->maxAlquilerConcurrente > 3 ){
                 $this->numSoportesAlquilados++;
                 array_push($soporteAlquilado, $s);
                 echo "Soporte alquilado con éxito";
