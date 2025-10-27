@@ -78,7 +78,7 @@ class Cliente {
 
             array_splice($this->soporteAlquilado, $i, 1); //esto elimina el elemento seleccionado (array, posición del elemento, cantidad)
             $this->numSoportesAlquilados--;
-            echo "El soporte está alquilado, vamos a devolverlo <br>";
+            echo "Soporte devuelto con éxito <br>";
             return true;
 
            }
