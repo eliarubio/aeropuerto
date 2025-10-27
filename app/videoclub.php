@@ -62,16 +62,17 @@
 
     //muestra todo el array de socios
     public function listarSocios(){
-        echo "<br>";
+        echo "<br>Lista de socios: <br>";
         var_dump($this->socios);
+        echo "<br>------------";
     }
 
     public function alquilaSocioProducto($numCliente, $numSoporte){
         foreach($this->productos as $p){
-            if($p->numProductos == $numSoporte){
+            if($p->getNumero() == $numSoporte){
                 foreach($this->socios as $s){
-                    if($s->numSocios == $numCliente){
-                        echo "ammm...";
+                    if($s->getNumero() == $numCliente){
+                        echo "<br>Soporte: " . $p->getTitulo() .". Alquilado por el socio número: " . $s->getNumero();
                     }
                 }
             }
