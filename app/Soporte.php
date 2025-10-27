@@ -33,6 +33,14 @@ class Soporte{
     public function muestraResumen(){
         return "Título: ". $this->titulo . ", numero: " . $this->numero . ", precio: " . $this->precio;
     }
+
+    /**
+     * Get the value of titulo
+     */ 
+    public function getTitulo()
+    {
+        return $this->titulo;
+    }
 }
 
 ?>
