@@ -45,54 +45,55 @@ class Cliente {
         }
         return $alquilado;
     }
+
 //comprueba si el soporte está alquilado y si no ha superado el cupo de alquileres
 //al alquilar, incrementará el numSoportesAlquilados y almacena el soporte en el array
     public function alquilar(Soporte $s): bool{
-         for($i=0; $i<count($this->soporteAlquilado); $i++){
-            if($alquilado = in_array($i,$this->soporteAlquilado)){
-                $alquilado =true;
-            }
-        }
-        
-        if($alquilado = true){
-            echo "El soporte está ya alquilado";
-            return true;
-        }else{
-            if( $this->maxAlquilerConcurrente > 3 ){
-                $this->numSoportesAlquilados++;
-                array_push($soporteAlquilado, $s);
-                echo "Soporte alquilado con éxito";
-                return true;
-            }else{
-                echo "El soporte ha superado el cupo de alquileres";
+       
+        foreach ($this->soporteAlquilado as $so){
+            if($so === $s){
+                echo "El soporte ya está alquilado <br>";
                 return false;
             }
-        }  
-    }
+        }
+
+        if($this->numSoportesAlquilados >= $this->maxAlquilerConcurrente){
+            echo "El cliente ha superado el cupo de alquileres <br>";
+            return false;
+        }
+
+        array_push($this->soporteAlquilado, $s);
+        $this->numSoportesAlquilados++;
+        echo "Soporte alquilado con éxito <br>";
+        return true;
+     
+}
     //comprobar que el soporte estaba alquilado y actualizar la cantidad de soportes alquilados
+   
     public function devolver(int $numSoporte): bool{
-        $res=true;
 
-        for($i=0;$i<count($this->soporteAlquilado);$i++){
-           if($this->soporteAlquilado[$i]->getNumero() == $numSoporte){
-            
-            $res= "El soporte está alquilado".true;
+        foreach($this->soporteAlquilado as $i => $soporte){
 
-            //si el soporte estaba alquilado lo quitamos y actualizamos la cantidad de los alquilados
-            array_splice($soporteAlquilado, $i, 1); //esto elimina el elemento seleccionado (array, posición del elemento, cantidad)
+           if($soporte->getNumero() === $numSoporte){
+
+            array_splice($this->soporteAlquilado, $i, 1); //esto elimina el elemento seleccionado (array, posición del elemento, cantidad)
             $this->numSoportesAlquilados--;
+            echo "El soporte está alquilado, vamos a devolverlo";
+            return true;
 
-           }else{
-            $res="El soporte no estaba alquilado ". false;
            }
         }
-        return $res;
+        echo "El soporte no estaba alquilado, no se puede devolver<br>";
+        return false;
+        
+
         
     }
+
     //informa de cuantos alquileres tiene el cliente y los muestra
-    public function listarAlquileres(): void{
-        var_dump($this->soporteAlquilado);
-    }
+   // public function listarAlquileres(): void{
+     //   var_dump($this->soporteAlquilado);
+    //}
 
 
 }
