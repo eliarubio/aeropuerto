@@ -78,22 +78,23 @@ class Cliente {
 
             array_splice($this->soporteAlquilado, $i, 1); //esto elimina el elemento seleccionado (array, posición del elemento, cantidad)
             $this->numSoportesAlquilados--;
-            echo "El soporte está alquilado, vamos a devolverlo";
+            echo "El soporte está alquilado, vamos a devolverlo <br>";
             return true;
 
            }
         }
         echo "El soporte no estaba alquilado, no se puede devolver<br>";
         return false;
-        
-
-        
     }
 
     //informa de cuantos alquileres tiene el cliente y los muestra
-   // public function listarAlquileres(): void{
-     //   var_dump($this->soporteAlquilado);
-    //}
+    public function listarAlquileres(): void{
+       echo "El cliente tiene ".count($this->soporteAlquilado)."<br>";
+       foreach($this->soporteAlquilado as $i){
+
+        echo "Los títulos son: ".$i->getTitulo()."<br>";
+       }
+    }
 
 
 }
