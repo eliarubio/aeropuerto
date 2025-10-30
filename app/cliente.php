@@ -97,5 +97,17 @@ class Cliente {
     }
 
 
+
+    /**
+     * Get the value of soporteAlquilado
+     */ 
+    public function getSoporteAlquilado()
+    {
+        return $this->soporteAlquilado;
+    }
+
+    public function addSoporteAlquilado($s) {
+        array_push($this->soporteAlquilado, $s);
+    }
 }
 ?>
