@@ -68,9 +68,15 @@
     }
 
     public function alquilaSocioProducto($numCliente, $numSoporte){
+        //array_push($this->soporteAlquilado,)
+
+        //recorre el array que contiene todos los soportes añadidos hasta el momento
         foreach($this->productos as $p){
+            //si el numero del soporte de alguno d los elementos es igual al dado por la funcion entra en otro foreach
             if($p->getNumero() == $numSoporte){
+                //aqui igual, recorremos un array pero de los clientes/socios que alquilan nuestros productos/soportes
                 foreach($this->socios as $s){
+                    //si los numeros coinciden(igual que antes) entra en el if
                     if($s->getNumero() == $numCliente){
                         echo "<br>Soporte: " . $p->getTitulo() .". Alquilado por el socio número: " . $s->getNumero();
                     }
