@@ -104,6 +104,7 @@ namespace Dwes\ProyectoVideoclub;
                 }
             }
         }
+        return $this;
     }
 
     }
