@@ -1,6 +1,7 @@
 <?php
 //clase soporte
 
+namespace Dwes\ProyectoVideoclub;
 
 class Soporte{
     //parametros

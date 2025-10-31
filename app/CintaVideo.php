@@ -1,5 +1,7 @@
 <?php
 
+namespace Dwes\ProyectoVideoclub;
+
 class CintaVideo extends Soporte{
 
     private $duracion;

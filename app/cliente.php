@@ -1,6 +1,8 @@
 <?php
 include_once("Soporte.php");
 
+namespace Dwes\ProyectoVideoclub;
+
 class Cliente {
 
 //parámetros

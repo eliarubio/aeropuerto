@@ -2,6 +2,11 @@
 //probamos la clase Soporte
 include "Soporte.php";
 
+use Dwes\ProyectoVideoclub\Soporte;
+use Dwes\ProyectoVideoclub\CintaVideo;
+use Dwes\ProyectoVideoclub\Dvd;
+use Dwes\ProyectoVideoclub\Juego;
+
 $soporte1 = new Soporte("Tenet", 22, 3);
 echo "<strong>" . $soporte1->titulo . "</strong>";
 echo "<br>Precio: " . $soporte1->getPrecio() . " euros";

@@ -1,5 +1,7 @@
 <?php
 
+namespace Dwes\ProyectoVideoclub;
+
     include "Soporte.php";
     include "CintaVideo.php";
     include "Dvd.php";
