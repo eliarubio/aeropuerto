@@ -108,6 +108,19 @@ class Cliente {
 
     public function addSoporteAlquilado($s) {
         array_push($this->soporteAlquilado, $s);
+        $this->numSoportesAlquilados++;
+    }
+
+    /**
+     * Set the value of numSoportesAlquilados
+     *
+     * @return  self
+     */ 
+    public function setNumSoportesAlquilados($numSoportesAlquilados)
+    {
+        $this->numSoportesAlquilados = $numSoportesAlquilados;
+
+        return $this;
     }
 }
 ?>

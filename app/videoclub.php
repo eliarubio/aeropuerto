@@ -87,9 +87,16 @@
                         }//si no
                         else
                         {
-                        //agrega al array el soporte
-                            $s->addSoporteAlquilado($p);
-                            echo "<br>Soporte: " . $p->getTitulo() .". Alquilado por el socio número: " . $s->getNumero();
+                        //si el numero de alquilados del socio supera 2 no deja alquilar
+                            if($s->getNumSoportesAlquilados()>=3){
+                                echo "<br>El socio con el número: " . $s->getNumero() . " ya tiene alquilado " . $s->getNumSoportesAlquilados() . " soportes, no puede más.";
+                            }else{
+                                //agrega al array el soporte
+                                $s->addSoporteAlquilado($p);
+                                echo "<br>Soporte: " . $p->getTitulo() .". Alquilado por el socio número: " . $s->getNumero();
+                                //$s->setNumSoportesAlquilados($s->getNumSoportesAlquilados()+1);
+                            }
+                            
                         }
                     }
                 }
