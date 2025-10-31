@@ -32,7 +32,7 @@ $vc->incluirSocio("Pablo Picasso", 2);
 //no se puede porque el socio 1 tiene 2 alquileres como máximo  
     ->alquilaSocioProducto(1,6)
     ->alquilaSocioProducto(1,5);
-}catch(SoporteYaAlquiladoException | CupoSuperadoException | SoporteNoEncontradoException | ClienteNoEncontradoException){
+}catch(SoporteYaAlquiladoException | CupoSuperadoException | SoporteNoEncontradoException | ClienteNoEncontradoException $e){
     echo "Error: ".$e->getMessage();
 }
 

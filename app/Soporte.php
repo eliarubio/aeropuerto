@@ -18,6 +18,8 @@ class Soporte{
         $this->precio=$pre;
     }
 
+     
+
     public function getPrecio(){
         return $this->precio;
     }

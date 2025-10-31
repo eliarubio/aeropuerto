@@ -43,7 +43,7 @@ $cliente1->alquilar($soporte1)
         //este cliente no tiene alquileres
 $cliente2->devolver(2);
 
-}catch(SoporteYaAlquiladoException | CupoSuperadoException | SoporteNoEncontradoException){
+}catch(SoporteYaAlquiladoException | CupoSuperadoException | SoporteNoEncontradoException $e){
         echo "Error: ".$e->getMessage();
 }
 
