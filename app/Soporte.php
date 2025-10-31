@@ -18,7 +18,7 @@ class Soporte{
         $this->precio=$pre;
     }
 
-     
+    public bool $alquilado = false; 
 
     public function getPrecio(){
         return $this->precio;

@@ -69,6 +69,7 @@ class Cliente {
         array_push($this->soporteAlquilado, $s);
         $this->numSoportesAlquilados++;
         echo "Soporte alquilado con éxito <br>";
+        $s->alquilado = true;
         return $this;
      
 }
@@ -83,6 +84,7 @@ class Cliente {
             array_splice($this->soporteAlquilado, $i, 1); //esto elimina el elemento seleccionado (array, posición del elemento, cantidad)
             $this->numSoportesAlquilados--;
             echo "Soporte devuelto con éxito <br>";
+            $soporte->alquilado = false;
             return $this;
 
            }
