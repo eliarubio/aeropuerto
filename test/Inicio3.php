@@ -1,6 +1,6 @@
 <?php
 
-include_once "Videoclub.php"; // No incluimos nada más
+require_once __DIR__ . '/../autoload.php';
 
 use Dwes\ProyectoVideoclub\Videoclub;
 
