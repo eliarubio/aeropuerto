@@ -22,8 +22,7 @@ class Soporte{
     }
 
     public function getPrecioConIVA() : string{
-        //se que no es asi pero por ahora hago que sume el IVA
-        return $this->precio+self::IVA;
+        return $this->precio * (1 + self::IVA / 100);
     }
 
     public function getNumero(){
