@@ -1,6 +1,9 @@
 <?php
 
 namespace Dwes\ProyectoVideoclub;
+use Dwes\ProyectoVideoclub\Util\SoporteYaAlquiladoException;
+use Dwes\ProyectoVideoclub\Util\CupoSuperadoException;
+use Dwes\ProyectoVideoclub\Util\SoporteNoEncontradoException;
 
 class Cliente {
 
@@ -53,14 +56,14 @@ class Cliente {
        
         foreach ($this->soporteAlquilado as $so){
             if($so === $s){
-                echo "El soporte ya está alquilado <br>";
-                return $this;
+                throw new SoporteYaAlquiladoException("El soporte ya está alquilado por este cliente.");
+                
             }
         }
 
         if($this->numSoportesAlquilados >= $this->maxAlquilerConcurrente){
-            echo "El cliente ha superado el cupo de alquileres <br>";
-            return $this;
+            throw new CupoSuperadoException("El cliente ha superado el cupo de alquileres");
+            
         }
 
         array_push($this->soporteAlquilado, $s);
@@ -84,7 +87,7 @@ class Cliente {
 
            }
         }
-        echo "El soporte no estaba alquilado, no se puede devolver<br>";
+        throw new SoporteNoEncontradoException("El soporte no estaba alquilado, no se puede devolver");
         return $this;
     }
 

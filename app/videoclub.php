@@ -1,6 +1,10 @@
 <?php
 
 namespace Dwes\ProyectoVideoclub;
+use Dwes\ProyectoVideoclub\Util\ClienteNoEncontradoException;
+use Dwes\ProyectoVideoclub\Util\SoporteNoEncontradoException;
+use Dwes\ProyectoVideoclub\Util\SoporteYaAlquiladoException;
+use Dwes\ProyectoVideoclub\Util\CupoSuperadoException;
 
     class Videoclub{
 
@@ -79,23 +83,29 @@ namespace Dwes\ProyectoVideoclub;
 
                         //si en el array de soportes alquilados de dicho cliente ya contiene ese producto entra en el primer of
                         if(in_array($p, $s->getSoporteAlquilado())){
-                            echo "<br>El cliente ya alquiló: " . $p->getTitulo();
+                            throw new SoporteYaAlquiladoException("El cliente ya alquiló");
                         }//si no
                         else
                         {
                         //si el numero de alquilados del socio supera 2 no deja alquilar
                             if($s->getNumSoportesAlquilados()>=3){
-                                echo "<br>El socio con el número: " . $s->getNumero() . " ya tiene alquilado " . $s->getNumSoportesAlquilados() . " soportes, no puede más.";
+                              
+                                throw new CupoSuperadoException("El socio con el número: " . $s->getNumero() . " ya tiene alquilado " . $s->getNumSoportesAlquilados() . " soportes, no puede más.");
                             }else{
                                 //agrega al array el soporte
                                 $s->addSoporteAlquilado($p);
                                 echo "<br>Soporte: " . $p->getTitulo() .". Alquilado por el socio número: " . $s->getNumero();
+                                
                                 //$s->setNumSoportesAlquilados($s->getNumSoportesAlquilados()+1);
                             }
                             
                         }
+                    }else{
+                        throw new ClienteNoEncontradoException("El cliente no ha sido encontrado");
                     }
                 }
+            }else{
+                throw new SoporteNoEncontradoException("El soporte no se ha encontrado");
             }
         }
         return $this;
