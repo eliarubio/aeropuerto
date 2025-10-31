@@ -2,12 +2,6 @@
 
 namespace Dwes\ProyectoVideoclub;
 
-    include "Soporte.php";
-    include "CintaVideo.php";
-    include "Dvd.php";
-    include "Juego.php";
-    include "Cliente.php";
-
     class Videoclub{
 
     private $nombre;
