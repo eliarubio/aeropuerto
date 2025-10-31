@@ -1,6 +1,6 @@
 <?php
 //probamos la clase Soporte
-include "Soporte.php";
+require_once __DIR__ . '/../autoload.php';
 
 use Dwes\ProyectoVideoclub\Soporte;
 use Dwes\ProyectoVideoclub\CintaVideo;
