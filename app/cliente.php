@@ -52,45 +52,47 @@ class Cliente {
 
 //comprueba si el soporte está alquilado y si no ha superado el cupo de alquileres
 //al alquilar, incrementará el numSoportesAlquilados y almacena el soporte en el array
-    public function alquilar(Soporte $s){
+    public function alquilar(Soporte $s): self{
        
-        foreach ($this->soporteAlquilado as $so){
-            if($so === $s){
-                throw new SoporteYaAlquiladoException("El soporte ya está alquilado por este cliente.");
-                
-            }
+        if ($s->alquilado) {
+            throw new SoporteYaAlquiladoException("El soporte ya está alquilado.");
         }
 
-        if($this->numSoportesAlquilados >= $this->maxAlquilerConcurrente){
-            throw new CupoSuperadoException("El cliente ha superado el cupo de alquileres");
-            
+        if ($this->numSoportesAlquilados >= $this->maxAlquilerConcurrente) {
+            throw new CupoSuperadoException("El cliente ha superado el cupo de alquileres.");
         }
 
-        array_push($this->soporteAlquilado, $s);
+        if ($this->tieneAlquilado($s)) {
+            throw new SoporteYaAlquiladoException("El cliente ya tiene alquilado este soporte.");
+        }
+
+        $this->soporteAlquilado[] = $s;
         $this->numSoportesAlquilados++;
-        echo "Soporte alquilado con éxito <br>";
         $s->alquilado = true;
+
+        echo "Soporte alquilado con éxito.<br>";
         return $this;
      
-}
+    }
+
     //comprobar que el soporte estaba alquilado y actualizar la cantidad de soportes alquilados
    
     public function devolver(int $numSoporte){
 
         foreach($this->soporteAlquilado as $i => $soporte){
 
-           if($soporte->getNumero() === $numSoporte){
+            if ($soporte->getNumero() === $numSoporte) {
+                $soporte->alquilado = false;
+                unset($this->soporteAlquilado[$i]);
+                $this->numSoportesAlquilados--;
 
-            array_splice($this->soporteAlquilado, $i, 1); //esto elimina el elemento seleccionado (array, posición del elemento, cantidad)
-            $this->numSoportesAlquilados--;
-            echo "Soporte devuelto con éxito <br>";
-            $soporte->alquilado = false;
-            return $this;
+                echo "Soporte devuelto correctamente.<br>";
+                return $this;
 
            }
         }
         throw new SoporteNoEncontradoException("El soporte no estaba alquilado, no se puede devolver");
-        return $this;
+        
     }
 
     //informa de cuantos alquileres tiene el cliente y los muestra
