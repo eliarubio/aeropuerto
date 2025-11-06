@@ -132,6 +132,8 @@ use Dwes\ProyectoVideoclub\Util\VideoclubException;
                             }else{
                                 //agrega al array el soporte
                                 $s->addSoporteAlquilado($p);
+                                //la variable alquilado de soporte se vuelve true
+                                $p->alquilado=true;
                                 echo "<br>Soporte: " . $p->getTitulo() .". Alquilado por el socio número: " . $s->getNumero();
                                 
                                 //$s->setNumSoportesAlquilados($s->getNumSoportesAlquilados()+1);
@@ -148,6 +150,100 @@ use Dwes\ProyectoVideoclub\Util\VideoclubException;
         }
         return $this;
     }
+
+    public function alquilarSocioProductos(int $numSocio, array $numerosProductos)
+    {
+    //primero comprobamos que el número de cliente dado coincide con nuestros clientes existentes
+    $socio = null;
+    foreach ($this->socios as $s) {
+        if ($s->getNumero() == $numSocio) {
+            $socio = $s;
+        }
+    }
+
+    if ($socio === null) {
+        echo "El socio con número $numSocio no existe.";
+        return;
+    }
+
+    
+    //ahora nos vamos al array de todos los productos que deseamos alquilar de una sola vez
+    foreach ($numerosProductos as $numProducto) {
+        $producto = $this->buscarProductoPorNumero($numProducto);
+        if ($producto === null) {
+            echo "El producto número $numProducto no existe.<br>";
+            return;
+        }
+        //comprobamos que todos los productos estén disponibles
+        if ($producto->alquilado) {
+            echo "No se pueden alquilar los productos, el producto $numProducto ya está alquilado.<br>";
+            return;
+        }
+    }
+
+    //si llegamos aqui, todos están disponibles y los alquilamos
+    foreach ($numerosProductos as $numProducto) {
+        $producto = $this->buscarProductoPorNumero($numProducto);
+        $producto->alquilado = true;
+    }
+
+        echo "Productos alquilados correctamente al socio $numSocio.<br>";
+    }
+
+    private function buscarProductoPorNumero(int $numProducto)
+    {
+        foreach ($this->productos as $p) {
+            if ($p->getNumero() == $numProducto) {
+                return $p;
+            }
+        }
+        return null;
+    }
+
+    public function buscarSocio($numSocio) {
+
+        foreach ($this->socios as $s) {
+        if ($s->getNumero() == $numSocio) {
+                return $s; // retornamos inmediatamente
+            }
+        }
+        return null;
+    }
+
+    public function devolverSocioProducto(int $numSocio, int $numeroProducto){
+        $socio = $this->buscarSocio($numSocio);
+        if ($socio === null) {
+        echo "El socio con número $numSocio no existe.<br>";
+        return $this;
+        }
+
+        $producto = $this->buscarProductoPorNumero($numeroProducto);
+        if ($producto === null) {
+        echo "El producto número $numeroProducto no existe.<br>";
+        return $this;
+        }
+
+        if (!$producto->alquilado) {
+        echo "El producto $numeroProducto no estaba alquilado.<br>";
+        return $this;
+        }
+
+        $producto->alquilado = false;
+        $this->numProductosAlquilados--;
+        echo "El socio $numSocio ha devuelto el producto $numeroProducto.<br>";
+
+        return $this;
+    }
+
+    public function devolverSocioProductos(int $numSocio, array $numerosProductos)
+    {
+        foreach ($numerosProductos as $numProducto) {
+        $this->devolverSocioProducto($numSocio, $numProducto);
+        }
+
+        return $this;
+    }
+
 
     }
 
